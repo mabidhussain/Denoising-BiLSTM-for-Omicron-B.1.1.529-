@@ -1,0 +1,14 @@
+name: Reproducibility CI
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy scikit-learn PyYAML biopython pytest
+      - run: python -m compileall -q src verification tests
+      - run: pytest -v tests/test_pipeline.py
+      - run: python verification/stats.py --metrics_csv data/benchmarks/per_run_metrics.csv

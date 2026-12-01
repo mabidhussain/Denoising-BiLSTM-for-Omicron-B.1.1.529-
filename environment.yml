@@ -1,0 +1,12 @@
+name: omicron-bilstm
+channels: [conda-forge, bioconda, defaults]
+dependencies:
+  - python=3.12
+  - pip
+  - augur=33.4
+  - mafft=7.526
+  - seqkit=2.13
+  - cd-hit=4.8.1
+  - emboss=6.6.0
+  - pip:
+      - -r requirements.txt

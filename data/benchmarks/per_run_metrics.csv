@@ -1,0 +1,10 @@
+architecture,run,seed,best_epoch,train_accuracy,validation_accuracy,test_loss,test_accuracy,test_source
+BiLSTM,1,42,9,0.9866,0.9965,0.0138,0.9962,model.evaluate (Denoising_BILSTM_MODULAR_12APril.3)
+BiLSTM,2,43,10,0.9936,0.9963,0.0130,0.9963,model.evaluate (Denoising_BILSTM_MODULAR_12APril_RUN2.3)
+BiLSTM,3,44,10,0.9956,0.9971,0.0105,0.9970,model.evaluate (Denoising_BILSTM_MODULAR_12APril_RUN3.3)
+LSTM,1,42,13,0.9867,0.9929,0.0252,0.9925,model.evaluate (Benchmark_Standard_LSTM_v1_12AprilSameset)
+LSTM,2,43,18,0.9914,0.9951,0.0184,0.9951,model.evaluate (Denoising_LSTM_MODULAR_12APril_RUN2.3)
+LSTM,3,44,19,0.9935,0.9959,0.0149,0.9958,model.evaluate (Denoising_LSTM_MODULAR_12APril_RUN3.3)
+GRU,1,42,24,0.9902,0.9962,0.0155,0.9958,model.evaluate (Benchmark_Standard_GRU_v1_12AprilSameset)
+GRU,2,43,13,0.9858,0.9949,0.0179,0.9950,model.evaluate (Denoising_GRU_MODULAR_12APril_RUN2.3)
+GRU,3,44,19,0.9926,0.9943,0.0200,0.9943,model.evaluate (Denoising_GRU_MODULAR_12APril_RUN3.3)
