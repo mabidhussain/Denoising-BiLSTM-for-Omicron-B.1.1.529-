@@ -1,0 +1,30 @@
+# Predicted binding free energies from PRODIGY for the sixteen scored poses
+# (top HADDOCK cluster, four best poses per system). dG in kcal/mol, Kd in
+# mol/L at 25 C. Fig. 11 of the paper is drawn from this file, and Table S6 of
+# Online Resource 4 lists the same sixteen rows.
+#
+# PROVENANCE: every row is a published value, read from the per-cluster figure
+# of the deposited thesis (Fig. 4.14 there, Fig. 11 in the paper), which labels
+# each bar with its dG and its Kd. The earlier version of this file carried two
+# reconstructed placeholder rows per system; those are gone. The four group
+# means follow from the rows themselves: -11.63 and -12.70 against the receptor
+# and -11.05 against the antibody for both regimes, with antibody spreads of
+# 2.0 and 1.4 kcal/mol. tests/test_pipeline.py checks those means against the
+# rows, so a transcription error here fails the test suite.
+partner,regime,cluster,dG_kcal_per_mol,Kd_molar
+ACE2 (6M0J),K-2/T-1.0,1,-12.1,1.3e-9
+ACE2 (6M0J),K-2/T-1.0,2,-11.7,2.8e-9
+ACE2 (6M0J),K-2/T-1.0,3,-11.5,4.0e-9
+ACE2 (6M0J),K-2/T-1.0,4,-11.2,5.9e-9
+ACE2 (6M0J),K-4/T-1.7,1,-13.2,2.3e-10
+ACE2 (6M0J),K-4/T-1.7,2,-12.9,3.7e-10
+ACE2 (6M0J),K-4/T-1.7,3,-12.6,5.4e-10
+ACE2 (6M0J),K-4/T-1.7,4,-12.1,1.3e-9
+CAB-A17 (8C0Y),K-2/T-1.0,1,-12.1,1.4e-9
+CAB-A17 (8C0Y),K-2/T-1.0,2,-11.1,7.2e-9
+CAB-A17 (8C0Y),K-2/T-1.0,3,-10.9,1.1e-8
+CAB-A17 (8C0Y),K-2/T-1.0,4,-10.1,3.7e-8
+CAB-A17 (8C0Y),K-4/T-1.7,1,-11.8,2.3e-9
+CAB-A17 (8C0Y),K-4/T-1.7,2,-11.3,4.8e-9
+CAB-A17 (8C0Y),K-4/T-1.7,3,-10.7,1.4e-8
+CAB-A17 (8C0Y),K-4/T-1.7,4,-10.4,2.3e-8

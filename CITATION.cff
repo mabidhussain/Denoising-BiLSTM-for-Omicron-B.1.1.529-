@@ -1,15 +1,35 @@
 cff-version: 1.2.0
 message: "If you use this software or verification suite, please cite our study."
-title: "Single-Stage Masked-Reconstruction BiLSTM for SARS-CoV-2 Omicron (B.1.1.529) Spike Variant Generation and Structural Validation"
+title: "Masked-Reconstruction Bidirectional LSTM for Nucleotide-Level Variant Generation in the SARS-CoV-2 Omicron (B.1.1.529) Spike Gene with Glycosylated Structural and Docking Validation"
 type: software
 license: MIT
 version: "1.0.0"
-date-released: "2026-12-01"
+date-released: "2026-12-06"
 repository-code: "https://github.com/mabidhussain/Denoising-BiLSTM-for-Omicron-B.1.1.529-"
+keywords:
+  - SARS-CoV-2
+  - Omicron
+  - BiLSTM
+  - masked sequence reconstruction
+  - AlphaFold 3
+  - HADDOCK 2.4
+  - glycosylation-aware docking
 authors:
   - family-names: "Hussain"
     given-names: "Muhammad Abid"
     email: "mabidhussain17@live.com"
+    affiliation: "Kauser Abdulla Malik (KAM) School of Life Sciences, Forman Christian College (A Chartered University), Lahore 54600, Pakistan"
+  - family-names: "Abid"
+    given-names: "Nabeeha"
+    email: "nabeeha.abid456@gmail.com"
+    affiliation: "Kauser Abdulla Malik (KAM) School of Life Sciences, Forman Christian College (A Chartered University), Lahore 54600, Pakistan"
+  - family-names: "Ali"
+    given-names: "Ashaq"
+    email: "thescholar786@mails.ucas.ac.cn"
+    orcid: "https://orcid.org/0000-0003-3224-2891"
+    affiliation: "Centre for Excellence in Science and Applied Technologies (CESAT), Islamabad 44000, Pakistan"
   - family-names: "Yousaf"
     given-names: "Muhammad Zubair"
     email: "mzubairyousaf@fccollege.edu.pk"
+    orcid: "https://orcid.org/0000-0002-5087-7236"
+    affiliation: "Kauser Abdulla Malik (KAM) School of Life Sciences, Forman Christian College (A Chartered University), Lahore 54600, Pakistan"

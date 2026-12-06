@@ -5,7 +5,7 @@
 [![TensorFlow / Keras 3](https://img.shields.io/badge/Keras-3.13-D00000.svg)](https://keras.io/)
 [![CI](https://github.com/mabidhussain/Denoising-BiLSTM-for-Omicron-B.1.1.529-/actions/workflows/ci.yml/badge.svg)](https://github.com/mabidhussain/Denoising-BiLSTM-for-Omicron-B.1.1.529-/actions)
 
-> **Replicable Research Repository (IEEE Artifact Standards):** Zero-hardcoded-path CLI scripts, YAML hyperparameters, pinned environment specs, automated `pytest` verification, and independent structural/statistical audits reproducing all benchmarks, three-tier gated variant libraries, Cα RMSDs, and six-site glycosylated HADDOCK 2.4 / PRODIGY results reported in our study.
+> **Reproducible Research Repository:** Self-contained CLI scripts, YAML hyperparameter configuration, pinned environment files, automated `pytest` tests, and independent structural/statistical audit scripts reproducing all sequence benchmarks, three-tier gated variant libraries, Cα RMSDs, and six-site glycosylated HADDOCK 2.4 / PRODIGY docking results reported in the study.
 
 ---
 
@@ -88,7 +88,8 @@ python verification/declared.py
 
 ## 7. Citation & Contact
 
-See [`CITATION.cff`](CITATION.cff).
+See [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata.
 
-* **First Author:** Muhammad Abid Hussain (`mabidhussain17@live.com`)
-* **Corresponding Author:** Dr. Muhammad Zubair Yousaf (`mzubairyousaf@fccollege.edu.pk`), Kauser Abdulla Malik (KAM) School of Life Sciences, Forman Christian College (A Chartered University), Lahore, Pakistan.
+* **First Author:** Muhammad Abid Hussain (`mabidhussain17@live.com`), Kauser Abdulla Malik (KAM) School of Life Sciences, Forman Christian College (A Chartered University), Lahore 54600, Pakistan.
+* **Co-Authors:** Nabeeha Abid (`nabeeha.abid456@gmail.com`, KAM School of Life Sciences, FCCU, Lahore); Dr. Ashaq Ali (`thescholar786@mails.ucas.ac.cn`, ORCID: [0000-0003-3224-2891](https://orcid.org/0000-0003-3224-2891), Centre for Excellence in Science and Applied Technologies (CESAT), Islamabad 44000, Pakistan).
+* **Corresponding Author:** Prof. Dr. Muhammad Zubair Yousaf (`mzubairyousaf@fccollege.edu.pk`, ORCID: [0000-0002-5087-7236](https://orcid.org/0000-0002-5087-7236)), Kauser Abdulla Malik (KAM) School of Life Sciences, Forman Christian College (A Chartered University), Lahore 54600, Pakistan.

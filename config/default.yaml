@@ -1,0 +1,108 @@
+# ==============================================================================
+# Single-Stage Masked-Reconstruction BiLSTM — Master Configuration File
+# ==============================================================================
+# Single source of truth for all dataset, model, training, benchmarking,
+# three-tier gated inference, and structural validation parameters.
+# Every script accepts --config <path> and CLI overrides; nothing is hardcoded.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Corpus & Data Splitting Parameters
+# ------------------------------------------------------------------------------
+data:
+  fasta_path: "data/raw/spike_dedup.fasta"
+  seed_fasta_path: "data/reference/wuhan_hu_1_spike_NC_045512.2.fasta"
+  protein_reference_fasta: "data/reference/P0DTC2.fasta"
+  expected_sequences: 6873
+  expected_cds_length: 3822
+  expected_padded_length: 3824       # 3,822 nt CDS + <BOS> + <EOS>
+  expected_vocab_size: 17            # 4 canonical + 4 control + 9 IUPAC codes
+  max_ambiguous_fraction: 0.10       # Filter threshold (<= 10% non-ATGC bases)
+  test_fraction: 0.10                # 80 / 10 / 10 split
+  val_fraction: 0.10
+
+# ------------------------------------------------------------------------------
+# 2. Model Architecture Hyperparameters (Shared Across BiLSTM, LSTM, and GRU)
+# ------------------------------------------------------------------------------
+model:
+  architecture: "bilstm"             # Supported: bilstm | lstm | gru
+  embed_dim: 32                      # Learnable nucleotide token embedding dim
+  recurrent_units: 128               # Hidden units per direction (256 BiLSTM)
+  dropout_rate: 0.20                 # Post-recurrent dropout probability
+
+# ------------------------------------------------------------------------------
+# 3. Training & Optimization Hyperparameters
+# ------------------------------------------------------------------------------
+training:
+  learning_rate: 0.002               # AdamW initial LR (2.0e-3)
+  weight_decay: 0.0001               # AdamW decoupled weight decay (1.0e-4)
+  batch_size: 32                     # 171 floor steps/epoch for 5,498 train seqs
+  epochs: 50                         # Max training epochs (8,550 cosine steps)
+  clipnorm: 0.7                      # Global L2 gradient clipping norm
+  lr_schedule_alpha: 0.1             # CosineDecay floor factor (alpha = 0.1)
+  early_stopping_patience: 5         # Patience on validation masked SCCE loss
+  masking_probability: 0.20          # Canonical nucleotide masking fraction
+  random_seed: 42                    # Run 1 shared split seed
+  benchmark_seeds:                   # Multi-run seeds from thesis Colab notebooks
+    run_1: 42
+    run_2: 43
+    run_3: 44
+
+# ------------------------------------------------------------------------------
+# 4. Three-Tier Uncertainty-Gated Inference Parameters
+# ------------------------------------------------------------------------------
+inference:
+  uncertainty_threshold: 0.99        # Tier 2: eligible if P(seed base) < 0.99
+  drift_probability: 0.005           # Tier 3: independent Bernoulli(0.005) drift
+  freeze_length: 3                   # Preserve start (ATG) and stop codons
+  seed_mask_prob: 0.0                # Optional input masking at inference (0.0 = unmasked)
+  num_sequences: 500                 # Sequences generated per (K, T) regime
+  sampling_seed: 42                  # Reproducible RNG seed for sampling
+  regimes:                           # 4 regimes x 500 = 2,000 total variants
+    - top_k: 2
+      temperature: 1.0
+      label: "K-2/T-1.0"
+    - top_k: 2
+      temperature: 1.7
+      label: "K-2/T-1.7"
+    - top_k: 4
+      temperature: 1.0
+      label: "K-4/T-1.0"
+    - top_k: 4
+      temperature: 1.7
+      label: "K-4/T-1.7"
+
+# ------------------------------------------------------------------------------
+# 5. Structural, Domain, and Docking Verification Paths & Parameters
+# ------------------------------------------------------------------------------
+verification:
+  alphafold_dir: "data/structures/alphafold_models"
+  deposited_pdb_dir: "data/structures/deposited_pdb"
+  docking_poses_dir: "data/docking/poses"
+  cluster_map_json: "data/docking/cluster_map.json"
+  prodigy_contacts_json: "data/docking/prodigy_expected_contacts.json"
+  prodigy_affinities_csv: "data/docking/prodigy_affinities.csv"
+  benchmark_metrics_csv: "data/benchmarks/per_run_metrics.csv"
+  contact_cutoff_angstrom: 5.5       # PRODIGY heavy-atom contact cutoff (A)
+  domains:
+    - name: "Signal peptide"
+      start: 1
+      end: 13
+    - name: "N-terminal domain"
+      start: 24
+      end: 293
+    - name: "Receptor-binding domain"
+      start: 330
+      end: 528
+    - name: "SD1 / SD2 and furin region"
+      start: 529
+      end: 685
+    - name: "S2 subunit"
+      start: 686
+      end: 1273
+
+# ------------------------------------------------------------------------------
+# 6. Output Directory
+# ------------------------------------------------------------------------------
+output:
+  run_dir: "runs"
