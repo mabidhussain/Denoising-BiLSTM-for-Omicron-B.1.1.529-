@@ -5,7 +5,7 @@
 [![TensorFlow / Keras 3](https://img.shields.io/badge/Keras-3.13-D00000.svg)](https://keras.io/)
 [![CI](https://github.com/mabidhussain/Denoising-BiLSTM-for-Omicron-B.1.1.529-/actions/workflows/ci.yml/badge.svg)](https://github.com/mabidhussain/Denoising-BiLSTM-for-Omicron-B.1.1.529-/actions)
 
-> **Reproducible Research Repository:** Self-contained CLI scripts, YAML hyperparameter configuration, pinned environment files, automated `pytest` tests, and independent structural/statistical audit scripts reproducing all sequence benchmarks, three-tier gated variant libraries, Cα RMSDs, and six-site glycosylated HADDOCK 2.4 / PRODIGY docking results reported in the study.
+> **Intro:** Self-contained CLI scripts, YAML hyperparameter configuration, pinned environment files, automated `pytest` tests, and independent structural/statistical audit scripts reproducing all sequence benchmarks, three-tier gated variant libraries, Cα RMSDs, and six-site glycosylated HADDOCK 2.4 / PRODIGY docking results reported in the study.
 
 ---
 
